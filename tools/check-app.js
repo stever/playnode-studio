@@ -1,7 +1,8 @@
 // Starts the app that is in dist/ (npm run dist), makes a track in it and has it worked out as audio, with no sound card needed.
+// With CHECK_PICTURES=<folder>, on a Mac, it also takes pictures of the window, as itself, larger, smaller and in full screen.
 // It fails if the window does not open, the page is not this version, or the track is silent. Nothing of the person's is touched.
-import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -61,6 +62,17 @@ try {
     for (let i = 0; i < 300 && !ready; i++) { ready = (await evaluate("document.readyState === 'complete' && !!window.studio")).result?.result?.value === true; if (!ready) await wait(200); }
     if (!ready) throw new Error("The page did not load");
     const answer = await evaluate(`(${inPage})()`);
+    if (process.env.CHECK_PICTURES && process.platform === "darwin") {
+        const bar = `(() => { const at = (s) => Math.round(document.querySelector(s).getBoundingClientRect().left * devicePixelRatio / window.dpr0); return "menu button at " + at("#burger") + ", zoom " + (devicePixelRatio / window.dpr0).toFixed(2) + ", full screen " + (innerHeight === screen.height); })()`;
+        mkdirSync(process.env.CHECK_PICTURES, { recursive: true });
+        await evaluate("window.dpr0 = devicePixelRatio");
+        for (const [name, ...does] of [["plain"], ["larger", "larger", "larger"], ["smaller", "actual", "smaller", "smaller"], ["full", "actual", "full"], ["back", "full"]]) {
+            for (const what of does) { await evaluate(`window.studioApp.ask("${what}")`); await wait(300); }
+            await wait(2500);
+            console.log(name, (await evaluate(bar)).result?.result?.value);
+            try { execFileSync("screencapture", ["-x", join(process.env.CHECK_PICTURES, `${name}.png`)]); } catch (e) { console.log(`No picture: ${e.message}`); }
+        }
+    }
     ws.close();
     const bad = answer.error || answer.result.exceptionDetails;
     if (bad) throw new Error(bad.exception?.description || bad.message || "The page failed");

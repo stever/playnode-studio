@@ -1,0 +1,19 @@
+Playnode Studio on a Mac
+
+1. Drag Playnode Studio onto the Applications folder beside it.
+
+2. Open it from Applications. The first time, macOS says:
+
+       "Playnode Studio" Not Opened
+       Apple could not verify "Playnode Studio" is free of malware...
+
+   Press Done (not Move to Bin). macOS says this of any app that is not signed
+   with a paid Apple developer certificate, and this one is not.
+
+3. Open System Settings, then Privacy & Security, and scroll down to Security.
+   Beside the line about Playnode Studio press Open Anyway, and confirm.
+   The button is there for about an hour after step 2.
+
+You do this once for each version you install.
+
+The source is at https://github.com/stever/playnode-studio

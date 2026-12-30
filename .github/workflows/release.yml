@@ -55,6 +55,8 @@ jobs:
       - run: npm run dist
       - name: Start the app, and make a track with it
         shell: bash
+        env:
+          CHECK_PICTURES: pictures
         run: |
           if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a node tools/check-app.js; else node tools/check-app.js; fi
       - uses: actions/upload-artifact@v7
@@ -66,6 +68,20 @@ jobs:
             dist/*.dmg
             dist/*.exe
           if-no-files-found: error
+          retention-days: 7
+      - name: What is in the disk image
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/image" dist/*-mac-arm64.dmg >/dev/null
+          ls -l "$RUNNER_TEMP/image"
+          codesign --verify --deep --strict "$RUNNER_TEMP/image/Playnode Studio.app"
+          hdiutil detach "$RUNNER_TEMP/image" >/dev/null
+      - uses: actions/upload-artifact@v7
+        if: always() && runner.os == 'macOS'
+        with:
+          name: pictures-${{ runner.os }}
+          path: pictures/
+          if-no-files-found: ignore
           retention-days: 7
 
   draft:
@@ -84,6 +100,7 @@ jobs:
           node-version: 22
       - uses: actions/download-artifact@v8
         with:
+          pattern: playnode-studio-*
           path: files
           merge-multiple: true
       - name: Make the draft, or put these files on the one there is

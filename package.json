@@ -71,6 +71,26 @@
         }
       ]
     },
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 140
+        },
+        {
+          "x": 410,
+          "y": 140,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 270,
+          "y": 300,
+          "type": "file",
+          "path": "build/How to open it on a Mac.txt"
+        }
+      ]
+    },
     "win": {
       "target": [
         {

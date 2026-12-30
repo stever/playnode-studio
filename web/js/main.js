@@ -389,6 +389,12 @@ function trackMenu() {
 }
 $("#picker").addEventListener("click", trackMenu);
 // The studio's own menu. In the app it stands in for a menu bar, and asks the window for what a page cannot do (app/preload.cjs).
+if (window.studioApp && window.studioApp.platform === "darwin") {
+    document.documentElement.classList.add("mac-window");
+    // Also when the page is made larger or smaller, which is a resize to it.
+    const bar = () => window.studioApp.ask("bar");
+    bar(); window.addEventListener("resize", bar);
+}
 let ownVersion = "";
 fetch("/api/about").then((r) => r.json()).then((a) => { ownVersion = a.version; }).catch(() => { /* the menu goes without */ });
 $("#burger").addEventListener("click", () => {

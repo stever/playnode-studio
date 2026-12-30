@@ -33,6 +33,9 @@ button.primary.danger { background: #ef5350; border-color: #ef5350; color: #1b1b
 #picker { flex: 0 1 auto; min-width: 90px; max-width: 420px; display: flex; align-items: center; gap: 5px; font-weight: 600; } #picker .name { overflow: hidden; text-overflow: ellipsis; }
 /* Everything in a box in the top bar is one height. */
 #top { --h: 28px; } #top :is(button, .readout, canvas) { height: var(--h); } #top button { white-space: nowrap; padding-block: 0; }
+/* The Mac app: this bar is the window's title bar. It is dragged by where nothing is, and starts clear of the window's three buttons (at the edge in full screen, where there are none). */
+.mac-window #top { -webkit-app-region: drag; -webkit-user-select: none; padding-left: max(10px, calc(env(titlebar-area-x, 0px) + 6px)); }
+.mac-window :is(#top :is(button, .readout, canvas), body > :not(#top)) { -webkit-app-region: no-drag; }
 .transport { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
 .readout { display: flex; align-items: center; gap: 10px; background: #111; border: 1px solid var(--line); border-radius: 3px; padding: 0 10px; font-variant-numeric: tabular-nums; min-width: 150px; }
 #bpm { color: var(--dim); }

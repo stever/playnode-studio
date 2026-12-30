@@ -13,4 +13,17 @@ The first release. It is an early version: a later one may change how things wor
 
 Not here yet: sending a track to Playnode.
 
-The apps are not signed with a developer certificate, so macOS and Windows warn about an unknown developer the first time. The README says how to open them.
+### Opening it the first time
+
+The apps are not signed with a paid developer certificate, so macOS and Windows warn about them.
+
+- **macOS:** open the disk image (`arm64` for Apple silicon, `x64` for Intel) and drag Playnode Studio to Applications. Open it
+  from there. The first time, macOS says **"Playnode Studio" Not Opened** and that Apple could not verify it:
+  1. Press **Done**, not "Move to Bin".
+  2. Open **System Settings → Privacy & Security**, and scroll down to Security.
+  3. Beside the line about Playnode Studio press **Open Anyway**, and confirm. The button is there for about an hour after the
+     first try.
+
+  This is once for each version.
+- **Windows:** if it says it protected your PC, press **More info**, then **Run anyway**.
+- **Linux:** make the AppImage executable (`chmod +x`), then run it.
