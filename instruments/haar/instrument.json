@@ -1,0 +1,157 @@
+{
+ "title": "The Haar",
+ "short": "Haar",
+ "kind": "synth",
+ "face": "haar",
+ "about": "Many notes at once, an LFO they all share, and a slow chorus that spreads them. Haar is Scots for sea fog.",
+ "pitch": "freq",
+ "range": [
+  24,
+  96
+ ],
+ "note": 60,
+ "breed": {
+  "groups": {
+   "Waves": [
+    "pulse",
+    "saw",
+    "subOn",
+    "sub",
+    "noise",
+    "pwm",
+    "pwmMode"
+   ],
+   "Filter": [
+    "hpf",
+    "cutoff",
+    "res",
+    "env",
+    "envInvert",
+    "kybd"
+   ],
+   "Shape": [
+    "attack",
+    "decay",
+    "sus",
+    "rel",
+    "vcaGate"
+   ],
+   "Movement": [
+    "rate",
+    "delay",
+    "dcoLfo",
+    "mod"
+   ],
+   "Chorus": [
+    "chorus"
+   ],
+   "Octave": [
+    "oct"
+   ]
+  },
+  "locked": [
+   "Octave"
+  ],
+  "steps": {
+   "pulse": [
+    0,
+    1
+   ],
+   "saw": [
+    0,
+    1
+   ],
+   "subOn": [
+    0,
+    1
+   ],
+   "pwmMode": [
+    0,
+    1,
+    2
+   ],
+   "hpf": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "envInvert": [
+    0,
+    1
+   ],
+   "vcaGate": [
+    0,
+    1
+   ],
+   "chorus": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "oct": [
+    -1,
+    0,
+    1
+   ]
+  },
+  "still": {
+   "noise": 0,
+   "dcoLfo": 0,
+   "mod": 0,
+   "delay": 0,
+   "res": 0
+  },
+  "reach": {
+   "dcoLfo": 0.2,
+   "attack": 0.6
+  },
+  "level": [
+   "vca",
+   "db",
+   2
+  ],
+  "list": {}
+ },
+ "dials": [
+  {"name": "rate", "lo": 0, "hi": 10, "value": 2.6, "hint": "LFO: how fast it goes, 0.3 to 22 Hz"},
+  {"name": "delay", "lo": 0, "hi": 10, "value": 3, "hint": "LFO: how long after the first key it comes in, up to about 3 seconds"},
+  {"name": "lfoMan", "lo": 0, "hi": 1, "value": 0, "hint": "LFO trigger: 0 AUTO, 1 MAN (only while LFO TRIG is on)"},
+  {"name": "lfoOn", "lo": 0, "hi": 1, "value": 0, "hint": "LFO TRIG: lets the LFO through when the trigger is on MAN"},
+  {"name": "dcoLfo", "lo": 0, "hi": 10, "value": 0.4, "hint": "LFO to pitch: just over two semitones each way at 10"},
+  {"name": "pwm", "lo": 0, "hi": 10, "value": 6, "hint": "Pulse width: a square at 0, a thin pulse at 10; or how far the LFO or the envelope moves it"},
+  {"name": "pwmMode", "lo": 0, "hi": 2, "value": 0, "hint": "What sets the pulse width: 0 the LFO, 1 the slider alone (MANUAL), 2 the envelope"},
+  {"name": "pulse", "lo": 0, "hi": 1, "value": 1, "hint": "The pulse wave, on or off"},
+  {"name": "saw", "lo": 0, "hi": 1, "value": 1, "hint": "The sawtooth, on or off"},
+  {"name": "subOn", "lo": 0, "hi": 1, "value": 1, "hint": "The sub oscillator, an octave down, on or off"},
+  {"name": "sub", "lo": 0, "hi": 10, "value": 3.5, "hint": "The sub oscillator's level"},
+  {"name": "noise", "lo": 0, "hi": 10, "value": 0, "hint": "Noise"},
+  {"name": "hpf", "lo": 0, "hi": 3, "value": 1, "hint": "The high-pass, four steps: none, 250, 555 or 1170 Hz"},
+  {"name": "cutoff", "lo": 0, "hi": 10, "value": 4.3, "hint": "Filter frequency: shut at 0, open from about 7.5"},
+  {"name": "res", "lo": 0, "hi": 10, "value": 2.2, "hint": "Resonance: near 10 the filter sings by itself"},
+  {"name": "envInvert", "lo": 0, "hi": 1, "value": 0, "hint": "The envelope to the filter: 0 upright, 1 upside down"},
+  {"name": "env", "lo": 0, "hi": 10, "value": 2.4, "hint": "How far the envelope moves the filter"},
+  {"name": "mod", "lo": 0, "hi": 10, "value": 0, "hint": "How far the LFO moves the filter"},
+  {"name": "kybd", "lo": 0, "hi": 10, "value": 6, "hint": "How far the filter follows the note: fully at 10"},
+  {"name": "vcaGate", "lo": 0, "hi": 1, "value": 0, "hint": "What shapes the loudness: 0 the envelope, 1 the gate (on while the note is held)"},
+  {"name": "vca", "lo": -5, "hi": 5, "value": -1, "hint": "Level, 10 dB either way"},
+  {"name": "attack", "lo": 0, "hi": 10, "value": 5.4, "hint": "Attack, 1 ms to 3 seconds"},
+  {"name": "decay", "lo": 0, "hi": 10, "value": 5.6, "hint": "Decay, 2 ms to about 20 seconds"},
+  {"name": "sus", "lo": 0, "hi": 10, "value": 6, "hint": "Sustain: the level a held note comes down to"},
+  {"name": "rel", "lo": 0, "hi": 10, "value": 5.7, "hint": "Release, 2 ms to about 20 seconds"},
+  {"name": "chorus", "lo": 0, "hi": 3, "value": 1, "hint": "Chorus: 0 off, 1 I, 2 II, 3 both, which is a fast shiver"},
+  {"name": "oct", "lo": -1, "hi": 1, "value": 0, "hint": "Octave transpose: down, normal, up"},
+  {"name": "transpose", "lo": -12, "hi": 12, "value": 0, "hint": "Key transpose, in semitones"},
+  {"name": "tune", "lo": -1, "hi": 1, "value": 0, "hint": "Fine tuning, a semitone either way"},
+  {"name": "arp", "lo": 0, "hi": 1, "value": 0, "hint": "Arpeggio: plays the notes held together one after another"},
+  {"name": "arpMode", "lo": 0, "hi": 2, "value": 0, "hint": "Arpeggio: 0 up, 1 up and down, 2 down"},
+  {"name": "arpRange", "lo": 1, "hi": 3, "value": 1, "hint": "Arpeggio: over one, two or three octaves"},
+  {"name": "arpRate", "lo": 0, "hi": 10, "value": 6, "hint": "Arpeggio: how fast (in step with the track, or 1.5 to 50 a second)"},
+  {"name": "arpSync", "lo": 0, "hi": 1, "value": 1, "hint": "Arpeggio: 1 in step with the track, 0 at its own rate"}
+ ],
+ "patches": [
+  {"n": "11", "name": "First Fog", "kind": "Pad", "about": "A slow pad through the slow chorus", "set": {"rate": 2.6, "delay": 3, "lfoMan": 0, "lfoOn": 0, "dcoLfo": 0.4, "pwm": 6, "pwmMode": 0, "pulse": 1, "saw": 1, "subOn": 1, "sub": 3.5, "noise": 0, "hpf": 1, "cutoff": 4.3, "res": 2.2, "envInvert": 0, "env": 2.4, "mod": 0, "kybd": 6, "vcaGate": 0, "vca": -1, "attack": 5.4, "decay": 5.6, "sus": 6, "rel": 5.7, "chorus": 1, "oct": 0, "transpose": 0, "tune": 0}},
+  {"n": "12", "name": "Cold Glass", "kind": "Keys", "about": "Short, bright notes that ring through the quick chorus", "set": {"rate": 4, "delay": 0, "lfoMan": 0, "lfoOn": 0, "dcoLfo": 0, "pwm": 4, "pwmMode": 1, "pulse": 1, "saw": 0, "subOn": 0, "sub": 0, "noise": 0, "hpf": 2, "cutoff": 4, "res": 3.5, "envInvert": 0, "env": 4.6, "mod": 0, "kybd": 7, "vcaGate": 0, "vca": 4, "attack": 0, "decay": 5.4, "sus": 2.5, "rel": 4.8, "chorus": 2, "oct": 0, "transpose": 0, "tune": 0}}
+ ]
+}

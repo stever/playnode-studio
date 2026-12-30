@@ -1,0 +1,555 @@
+{
+ "returns": {
+  "(echo)": {
+   "type": "echo",
+   "set": {
+    "mode": 3,
+    "step": 0.25,
+    "echo": 0.5,
+    "intensity": 0.35,
+    "input": 0.5
+   }
+  },
+  "(verb)": {
+   "type": "hall",
+   "set": {
+    "program": 1,
+    "bass": 2.2,
+    "mid": 1.8,
+    "cross": 500,
+    "treble": 5000,
+    "depth": 30,
+    "pre": 0.008,
+    "mix": 0.5
+   }
+  }
+ },
+ "devices": {
+  "eq": {
+   "title": "EQ",
+   "about": "Low cut, low shelf, three bells, high shelf, high cut. With `key`, each band's ...Key is how many dB more it gets while that channel sounds: 12 dB over `thresh` is all of it.",
+   "curves": {
+    "gain": [
+     "level",
+     -18,
+     18
+    ],
+    "lowcut": [
+     "low cut",
+     20,
+     2000,
+     "log"
+    ],
+    "highcut": [
+     "high cut",
+     200,
+     20000,
+     "log"
+    ],
+    "lowDb": [
+     "low, boost",
+     -18,
+     18
+    ],
+    "lowHz": [
+     "low, pitch",
+     20,
+     1000,
+     "log"
+    ],
+    "b1Db": [
+     "band 1, boost",
+     -18,
+     18
+    ],
+    "b1Hz": [
+     "band 1, pitch",
+     20,
+     18000,
+     "log"
+    ],
+    "b2Db": [
+     "band 2, boost",
+     -18,
+     18
+    ],
+    "b2Hz": [
+     "band 2, pitch",
+     20,
+     18000,
+     "log"
+    ],
+    "b3Db": [
+     "band 3, boost",
+     -18,
+     18
+    ],
+    "b3Hz": [
+     "band 3, pitch",
+     20,
+     18000,
+     "log"
+    ],
+    "highDb": [
+     "high, boost",
+     -18,
+     18
+    ],
+    "highHz": [
+     "high, pitch",
+     500,
+     18000,
+     "log"
+    ]
+   },
+   "params": {
+    "lowcut": [
+     0,
+     0,
+     2000,
+     "Hz"
+    ],
+    "lowHz": [
+     100,
+     20,
+     1000,
+     "Hz"
+    ],
+    "lowDb": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "lowKey": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "b1Hz": [
+     200,
+     20,
+     18000,
+     "Hz"
+    ],
+    "b1Db": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "b1Q": [
+     1,
+     0.2,
+     12,
+     "Q"
+    ],
+    "b1Key": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "b2Hz": [
+     900,
+     20,
+     18000,
+     "Hz"
+    ],
+    "b2Db": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "b2Q": [
+     1,
+     0.2,
+     12,
+     "Q"
+    ],
+    "b2Key": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "b3Hz": [
+     3500,
+     20,
+     18000,
+     "Hz"
+    ],
+    "b3Db": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "b3Q": [
+     1,
+     0.2,
+     12,
+     "Q"
+    ],
+    "b3Key": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "highHz": [
+     8000,
+     500,
+     18000,
+     "Hz"
+    ],
+    "highDb": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "highKey": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "highcut": [
+     0,
+     0,
+     20000,
+     "Hz"
+    ],
+    "gain": [
+     0,
+     -18,
+     18,
+     "dB"
+    ],
+    "thresh": [
+     -30,
+     -60,
+     0,
+     "dB"
+    ],
+    "attack": [
+     0.002,
+     0.0005,
+     0.1,
+     "s"
+    ],
+    "release": [
+     0.12,
+     0.02,
+     1.5,
+     "s"
+    ]
+   }
+  },
+  "comp": {
+   "title": "Compressor",
+   "about": "Turns the channel down by how far what it listens to is over `thresh`: itself, or with `key` another channel. A 6 dB knee, both sides together. `attack`: nine tenths of the way down; `release`: 20 dB back up. `mix` under 1 leaves some of it as it was.",
+   "curves": {
+    "thresh": [
+     "threshold",
+     -60,
+     0
+    ],
+    "ratio": [
+     "ratio",
+     1,
+     20,
+     "log"
+    ],
+    "gain": [
+     "gain",
+     -12,
+     24
+    ],
+    "mix": [
+     "mix",
+     0,
+     1
+    ]
+   },
+   "params": {
+    "thresh": [
+     -18,
+     -60,
+     0,
+     "dB"
+    ],
+    "ratio": [
+     3,
+     1,
+     20,
+     ":1"
+    ],
+    "attack": [
+     0.01,
+     0.0005,
+     0.2,
+     "s"
+    ],
+    "release": [
+     0.12,
+     0.02,
+     1.5,
+     "s"
+    ],
+    "gain": [
+     0,
+     -12,
+     24,
+     "dB"
+    ],
+    "mix": [
+     1,
+     0,
+     1,
+     ""
+    ]
+   }
+  },
+  "echo": {
+   "title": "The Threap",
+   "about": "A tape echo: a loop of tape past three playback heads, and a spring reverb. `mode` 1 to 11 are which heads play (and from 5 the reverb too), 12 the reverb alone. `step` is the time to the first head in beats (0.25: a sixteenth), or 0 to let `rate` set it: 177 ms at 0, 69 at 1. `echo` goes from the sound alone (0) through both full (0.5) to the echo alone (1). `intensity` past about 0.7 feeds itself.",
+   "curves": {
+    "input": [
+     "input volume",
+     0,
+     1
+    ],
+    "echo": [
+     "echo volume",
+     0,
+     1
+    ],
+    "intensity": [
+     "intensity",
+     0,
+     1
+    ],
+    "rate": [
+     "repeat rate",
+     0,
+     1
+    ],
+    "verb": [
+     "reverb volume",
+     0,
+     1
+    ],
+    "bass": [
+     "bass",
+     -1,
+     1
+    ],
+    "treble": [
+     "treble",
+     -1,
+     1
+    ],
+    "wobble": [
+     "wobble",
+     0,
+     1
+    ],
+    "wear": [
+     "tape wear",
+     0,
+     1
+    ]
+   },
+   "params": {
+    "input": [
+     0.5,
+     0,
+     1,
+     ""
+    ],
+    "mode": [
+     9,
+     1,
+     12,
+     "mode"
+    ],
+    "step": [
+     0.25,
+     0,
+     0.5,
+     "beats"
+    ],
+    "rate": [
+     0.5,
+     0,
+     1,
+     ""
+    ],
+    "intensity": [
+     0.35,
+     0,
+     1,
+     ""
+    ],
+    "bass": [
+     0,
+     -1,
+     1,
+     ""
+    ],
+    "treble": [
+     0,
+     -1,
+     1,
+     ""
+    ],
+    "echo": [
+     0.3,
+     0,
+     1,
+     ""
+    ],
+    "verb": [
+     0.5,
+     0,
+     1,
+     ""
+    ],
+    "wobble": [
+     0.4,
+     0,
+     1,
+     ""
+    ],
+    "wear": [
+     0.3,
+     0,
+     1,
+     ""
+    ]
+   }
+  },
+  "hall": {
+   "title": "The Kirk",
+   "about": "A digital reverb. `program` is the space (1 small hall, 2 vocal plate, 3 large hall, 4 chamber, 5 percussion plate, 6 room), and the page sets the rest to what suits it when one is pressed. `bass` and `mid` are how long it rings below and above `cross`; above `treble` it dies away fast. `depth` is how far off the listener is. `enhance` keeps the tail moving, `optimize` holds it down while the channel sounds. `mix` goes from the sound alone (0) through both full (0.5) to the reverb alone (1).",
+   "curves": {
+    "feed": [
+     "send",
+     0,
+     1
+    ],
+    "mix": [
+     "mix",
+     0,
+     1
+    ],
+    "mid": [
+     "mid decay",
+     0.6,
+     70,
+     "log"
+    ],
+    "bass": [
+     "bass decay",
+     0.6,
+     70,
+     "log"
+    ],
+    "treble": [
+     "treble decay",
+     100,
+     10900,
+     "log"
+    ],
+    "cross": [
+     "crossover",
+     100,
+     10900,
+     "log"
+    ],
+    "depth": [
+     "depth",
+     0,
+     71
+    ],
+    "pre": [
+     "predelay",
+     0,
+     0.1
+    ]
+   },
+   "params": {
+    "program": [
+     3,
+     1,
+     6,
+     "program"
+    ],
+    "bass": [
+     3.6,
+     0.6,
+     70,
+     "s"
+    ],
+    "mid": [
+     2.8,
+     0.6,
+     70,
+     "s"
+    ],
+    "cross": [
+     600,
+     100,
+     10900,
+     "Hz"
+    ],
+    "treble": [
+     4200,
+     100,
+     10900,
+     "Hz"
+    ],
+    "depth": [
+     40,
+     0,
+     71,
+     ""
+    ],
+    "pre": [
+     0.02,
+     0,
+     0.1,
+     "s"
+    ],
+    "mix": [
+     0.25,
+     0,
+     1,
+     ""
+    ],
+    "enhance": [
+     1,
+     0,
+     1,
+     ""
+    ],
+    "optimize": [
+     1,
+     0,
+     1,
+     ""
+    ],
+    "feed": [
+     1,
+     0,
+     1,
+     ""
+    ]
+   }
+  }
+ }
+}

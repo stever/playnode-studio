@@ -1,0 +1,116 @@
+{
+  "name": "playnode-studio",
+  "productName": "Playnode Studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A studio for making tracks that play on Playnode.",
+  "author": "Steven Robertson",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://playnode.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stever/playnode-studio.git"
+  },
+  "type": "module",
+  "main": "app/main.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node app/serve.js",
+    "app": "electron .",
+    "test": "node --test tests/*.test.js",
+    "dist": "npm test && electron-builder --publish never"
+  },
+  "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@lezer/highlight": "1.2.5",
+    "supersonic-scsynth": "0.106.3",
+    "supersonic-scsynth-core": "0.106.3"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "net.playnode.studio",
+    "productName": "Playnode Studio",
+    "copyright": "Copyright © 2026 Steven Robertson",
+    "artifactName": "playnode-studio-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app",
+      "web",
+      "instruments",
+      "synths",
+      "effects",
+      "LICENSE",
+      "TRADEMARKS.md",
+      "NOTICES.md",
+      "CHANGELOG.md",
+      "README.md",
+      "package.json"
+    ],
+    "mac": {
+      "identity": "-",
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "playnode-studio-${version}-windows-${arch}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "playnode-studio-${version}-windows-${arch}-portable.${ext}"
+    },
+    "linux": {
+      "category": "AudioVideo",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

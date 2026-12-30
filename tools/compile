@@ -1,0 +1,10 @@
+#!/bin/sh
+# Compiles the synths after a change to them or to an instrument's card (tools/compile.scd). Needs SuperCollider's sclang,
+# which nothing else here does: the compiled synths are in the repository. SCLANG says how to run it, if not as `sclang`.
+root=$(cd "$(dirname "$0")/.." && pwd)
+for d in "$root"/instruments/*/; do mkdir -p "$d/synthdefs"; rm -f "$d"/synthdefs/*.scsyndef; done
+mkdir -p "$root/effects/compiled"
+rm -f "$root"/synths/compiled/*.scsyndef "$root"/effects/compiled/*.scsyndef
+log=$(ROOT="$root" QT_QPA_PLATFORM=offscreen ${SCLANG:-sclang} "$root/tools/compile.scd" 2>&1)
+echo "$log" | grep -qx COMPILED || { echo "$log" | tail -40; exit 1; }
+ls "$root"/instruments/*/synthdefs "$root"/synths/compiled "$root"/effects/compiled

@@ -1,0 +1,130 @@
+{
+ "title": "The Girn",
+ "short": "Girn",
+ "kind": "synth",
+ "face": "girn",
+ "about": "One oscillator with a sub oscillator and noise, a filter that sings when pushed, one envelope and a glide. Girn is Scots for a snarl.",
+ "pitch": "freq",
+ "range": [
+  24,
+  96
+ ],
+ "note": 45,
+ "breed": {
+  "groups": {
+   "Waves": [
+    "pulse",
+    "saw",
+    "sub",
+    "subMode",
+    "noise",
+    "pw",
+    "pwmMode"
+   ],
+   "Filter": [
+    "cutoff",
+    "res",
+    "env",
+    "kybd"
+   ],
+   "Shape": [
+    "attack",
+    "decay",
+    "sus",
+    "rel"
+   ],
+   "Movement": [
+    "rate",
+    "lfoWave",
+    "mod",
+    "vib"
+   ],
+   "Octave": [
+    "range"
+   ]
+  },
+  "locked": [
+   "Octave"
+  ],
+  "steps": {
+   "subMode": [
+    0,
+    1,
+    2
+   ],
+   "pwmMode": [
+    0,
+    1,
+    2
+   ],
+   "lfoWave": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "range": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "still": {
+   "pulse": 0,
+   "sub": 0,
+   "noise": 0,
+   "vib": 0,
+   "mod": 0,
+   "attack": 0
+  },
+  "reach": {
+   "vib": 0.2,
+   "attack": 0.5,
+   "rel": 0.6
+  },
+  "level": [
+   "volume",
+   "power",
+   1.5
+  ],
+  "list": {}
+ },
+ "dials": [
+  {"name": "tune", "lo": -1, "hi": 1, "value": 0, "hint": "TUNE: half a semitone either way"},
+  {"name": "rate", "lo": 0, "hi": 10, "value": 4.4, "hint": "LFO/CLK RATE: how fast the LFO goes, 0.1 to 30 Hz; the arpeggio steps at it too"},
+  {"name": "lfoWave", "lo": 0, "hi": 3, "value": 0, "hint": "Modulator wave form: 0 triangle, 1 square, 2 random (a new level each time round), 3 noise"},
+  {"name": "vib", "lo": 0, "hi": 10, "value": 0, "hint": "MOD: the modulator to pitch, over an octave each way at 10"},
+  {"name": "range", "lo": 0, "hi": 3, "value": 1, "hint": "RANGE: 0 16', 1 8', 2 4', 3 2'"},
+  {"name": "pw", "lo": 0, "hi": 10, "value": 4, "hint": "PULSE WIDTH: a square at 0, a thin pulse at 10; or how far the LFO or the envelope moves it"},
+  {"name": "pwmMode", "lo": 0, "hi": 2, "value": 1, "hint": "What sets the pulse width: 0 the LFO, 1 the slider alone (MANUAL), 2 the envelope"},
+  {"name": "pulse", "lo": 0, "hi": 10, "value": 7, "hint": "The pulse wave's level"},
+  {"name": "saw", "lo": 0, "hi": 10, "value": 6, "hint": "The sawtooth's level"},
+  {"name": "sub", "lo": 0, "hi": 10, "value": 4, "hint": "The sub oscillator's level"},
+  {"name": "subMode", "lo": 0, "hi": 2, "value": 0, "hint": "The sub oscillator: 0 a square one octave down, 1 a square two down, 2 a narrow pulse two down"},
+  {"name": "noise", "lo": 0, "hi": 10, "value": 0, "hint": "The noise's level"},
+  {"name": "cutoff", "lo": 0, "hi": 10, "value": 2.8, "hint": "VCF frequency, an octave and a quarter a step"},
+  {"name": "res", "lo": 0, "hi": 10, "value": 6.5, "hint": "VCF resonance: from about 8 it sings by itself"},
+  {"name": "env", "lo": 0, "hi": 10, "value": 5.2, "hint": "How far the envelope opens the filter, over 7 octaves at 10"},
+  {"name": "mod", "lo": 0, "hi": 10, "value": 0, "hint": "How far the modulator moves the filter, 3 octaves each way at 10"},
+  {"name": "kybd", "lo": 0, "hi": 10, "value": 3, "hint": "How far the filter follows the key: fully at 10"},
+  {"name": "vcaGate", "lo": 0, "hi": 1, "value": 0, "hint": "What shapes the loudness: 0 the envelope, 1 the gate (on while a key is held)"},
+  {"name": "gateMode", "lo": 0, "hi": 2, "value": 0, "hint": "What starts the envelope: 0 every new key (GATE+TRIG; the last key counts), 1 only a key played after a gap (GATE; the lowest key counts), 2 the LFO, over and over while a key is held"},
+  {"name": "attack", "lo": 0, "hi": 10, "value": 0, "hint": "Attack, 1.5 ms to 4 seconds"},
+  {"name": "decay", "lo": 0, "hi": 10, "value": 3.6, "hint": "Decay, 2 ms to 10 seconds"},
+  {"name": "sus", "lo": 0, "hi": 10, "value": 2, "hint": "Sustain: the level a held note comes down to"},
+  {"name": "rel", "lo": 0, "hi": 10, "value": 1.8, "hint": "Release, 2 ms to 10 seconds"},
+  {"name": "volume", "lo": 0, "hi": 10, "value": 7, "hint": "VOLUME"},
+  {"name": "porta", "lo": 0, "hi": 10, "value": 2, "hint": "PORTAMENTO: how long a slide takes, the sequencer's too; also for a note given a Glide in the notes editor, whatever the switch says"},
+  {"name": "portaMode", "lo": 0, "hi": 2, "value": 1, "hint": "Portamento: 0 OFF, 1 AUTO (only between keys that overlap), 2 ON"},
+  {"name": "transpose", "lo": -1, "hi": 1, "value": 0, "hint": "TRANSPOSE: an octave down (L), as played (M), an octave up (H)"},
+  {"name": "keyShift", "lo": -12, "hi": 12, "value": 0, "hint": "KEY TRANSPOSE, in semitones"},
+  {"name": "arp", "lo": 0, "hi": 1, "value": 0, "hint": "Arpeggio: plays the keys held together one after another, a step each time the LFO comes round"},
+  {"name": "arpMode", "lo": 0, "hi": 2, "value": 0, "hint": "Arpeggio: 0 up, 1 up and down, 2 down"},
+  {"name": "arpSync", "lo": 0, "hi": 1, "value": 1, "hint": "Arpeggio: 1 in step with the track (LFO/CLK RATE picks how long a step is), 0 at the LFO's own rate"}
+ ],
+ "patches": [
+  {"n": "01", "name": "First Snarl", "kind": "Bass", "about": "A resonant bass with a short bite", "set": {"tune": 0, "rate": 4.4, "lfoWave": 0, "vib": 0, "range": 1, "pw": 4, "pwmMode": 1, "pulse": 7, "saw": 6, "sub": 4, "subMode": 0, "noise": 0, "cutoff": 2.8, "res": 6.5, "env": 5.2, "mod": 0, "kybd": 3, "vcaGate": 0, "gateMode": 0, "attack": 0, "decay": 3.6, "sus": 2, "rel": 1.8, "porta": 2, "portaMode": 1, "transpose": 0}},
+  {"n": "02", "name": "Thin Whine", "kind": "Lead", "about": "A sliding lead that whines as it holds", "set": {"tune": 0, "rate": 5.3, "lfoWave": 0, "vib": 0.3, "range": 2, "pw": 5, "pwmMode": 0, "pulse": 4, "saw": 7, "sub": 0, "subMode": 0, "noise": 0, "cutoff": 5.2, "res": 5.5, "env": 2.6, "mod": 0, "kybd": 6, "vcaGate": 0, "gateMode": 0, "attack": 0.4, "decay": 5, "sus": 6, "rel": 3, "porta": 3.5, "portaMode": 2, "transpose": 0}}
+ ]
+}

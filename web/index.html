@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playnode Studio</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/studio.css">
+<!-- The notes' text editor (js/notepad.js), CodeMirror as its npm packages have it. -->
+<script type="importmap">
+{"imports": {
+  "@codemirror/autocomplete": "/cm/@codemirror/autocomplete/dist/index.js",
+  "@codemirror/commands": "/cm/@codemirror/commands/dist/index.js",
+  "@codemirror/lang-css": "/cm/@codemirror/lang-css/dist/index.js",
+  "@codemirror/lang-html": "/cm/@codemirror/lang-html/dist/index.js",
+  "@codemirror/lang-javascript": "/cm/@codemirror/lang-javascript/dist/index.js",
+  "@codemirror/lang-markdown": "/cm/@codemirror/lang-markdown/dist/index.js",
+  "@codemirror/language": "/cm/@codemirror/language/dist/index.js",
+  "@codemirror/lint": "/cm/@codemirror/lint/dist/index.js",
+  "@codemirror/state": "/cm/@codemirror/state/dist/index.js",
+  "@codemirror/streamparser": "/cm/@codemirror/streamparser/dist/index.js",
+  "@codemirror/view": "/cm/@codemirror/view/dist/index.js",
+  "@lezer/common": "/cm/@lezer/common/dist/index.js",
+  "@lezer/css": "/cm/@lezer/css/dist/index.js",
+  "@lezer/highlight": "/cm/@lezer/highlight/dist/index.js",
+  "@lezer/html": "/cm/@lezer/html/dist/index.js",
+  "@lezer/javascript": "/cm/@lezer/javascript/dist/index.js",
+  "@lezer/lr": "/cm/@lezer/lr/dist/index.js",
+  "@lezer/markdown": "/cm/@lezer/markdown/dist/index.js",
+  "@marijn/find-cluster-break": "/cm/@marijn/find-cluster-break/src/index.js",
+  "crelt": "/cm/crelt/index.js",
+  "style-mod": "/cm/style-mod/src/style-mod.js",
+  "w3c-keyname": "/cm/w3c-keyname/index.js"
+}}
+</script>
+</head>
+<body class="no-effects">
+<header id="top">
+  <div class="track">
+    <button id="burger" class="icon" aria-haspopup="menu" aria-label="Menu" title="Menu"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+    <button id="picker" aria-haspopup="menu" title="Open a track, or make one (Ctrl+K finds one)"><span class="name">Playnode Studio</span> ▾</button>
+    <span id="saved" class="dim" role="status"></span>
+    <span id="engine-note" role="status" hidden>The engine starts on a click</span>
+  </div>
+  <!-- What is done to the track as a whole: in the menu under its name (main.js, trackMenu), which presses these. -->
+  <div id="track-actions" hidden>
+    <button id="instruments" hidden title="The machines this track has: add one, take one out, or give its notes to another">Instruments…</button>
+    <button id="changes" hidden title="What is changed from the original track, and putting it back"></button>
+    <button id="history" disabled title="Every step made on this track, also those undone, and going back to any of them">History</button>
+    <button id="audio" title="Save the whole track as an audio file, a WAV">Save as audio…</button>
+    <button id="rename" title="Give this track another name">Rename…</button>
+    <button id="delete" class="danger" title="Delete this track">Delete…</button>
+  </div>
+  <button id="undo" class="icon" title="Undo (Ctrl+Z)">↶</button>
+  <button id="redo" class="icon" title="Redo (Ctrl+Shift+Z)">↷</button>
+  <div class="transport">
+    <button id="play" class="icon" title="Play (space)" aria-label="Play"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path class="go" d="M2 1l9 5-9 5z"/><path class="hold" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+    <button id="stop" class="icon" title="Stop, back to the chosen clip or section; press again for the start of the track">■</button>
+    <button id="loop" title="Loop the section that is playing (L, while Type notes is off)">Loop</button>
+    <span class="recording"><button id="record" class="icon" aria-pressed="false" aria-label="Record" title="Record what is played on the keyboard, or with Type notes, into the section that is playing. From Stop it is counted in. Press again, or Stop, to finish; each time through a section is one Undo">●</button><button id="record-how" class="icon" aria-label="How it is recorded" title="How it is recorded: on the step or as played, counting in, the metronome; and Keep, for what was played without recording">▾</button></span>
+    <button id="type-notes" class="opens-keys" aria-label="Type notes" aria-pressed="false" title="Type notes: play the chosen channel with the computer's keys, laid out as in a tracker: the row of Z is an octave, the row of Q the next. / and * on the number pad, or Ctrl+[ and Ctrl+], move it an octave down and up. While it is on those keys only play notes, but not where you are typing text. The Keyboard need not be open; the chord and the scale set there count."><svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path class="keys" d="M1.5 1.5h15v11h-15zM6.5 8v4.5M11.5 8v4.5"/><path class="black" d="M5 1.5h3V8H5zM10 1.5h3V8h-3z"/></svg> <span class="oct"></span></button>
+    <div class="readout"><span class="time"><span id="time">0:00.0</span> <span class="dim">/ <span id="length">0:00.0</span></span></span><span id="pos">–</span><span id="bpm"></span></div>
+    <button id="feel" aria-haspopup="dialog" aria-expanded="false" hidden>Feel ▾</button>
+  </div>
+  <div class="master-meters">
+    <canvas id="spectrum" title="Spectrum of the mix"></canvas>
+    <canvas id="master" width="60" height="26" title="The mix: peak level, left and right"></canvas>
+  </div>
+</header>
+
+<div id="feel-box" role="dialog" aria-label="Swing, pace and tuning of the whole track" hidden>
+  <div id="swing"></div>
+  <button id="pace" aria-haspopup="menu" hidden title="How the beat moves">Pace ▾</button>
+  <button id="tuning" aria-pressed="false" hidden title="The tuning of the whole track">Tuning…</button>
+</div>
+
+<aside id="history-box" aria-label="History" hidden></aside>
+
+<section id="arrangement">
+  <div class="bar-tools">
+    <span class="title">Arrangement</span>
+    <button data-act="new" title="Add an empty section after the chosen one">New</button>
+    <button data-act="dup" title="Copy the chosen section after itself">Duplicate</button>
+    <button data-act="rename" title="Rename the chosen section">Rename</button>
+    <button data-act="toggle" title="Turn the chosen section off or on: off, it keeps its place and is not played">Off/on</button>
+    <button data-act="delete" title="Take the chosen section out of the song">Delete</button>
+    <span class="sep"></span>
+    <button id="group" disabled>Group</button>
+    <span class="dim hint" id="arr-hint">Click a clip for its notes; Ctrl+click, Shift+click or drag for several. Ctrl+C, V, D: copy, paste, duplicate. Double click an empty space for a new clip. Right click for more.</span>
+    <span class="spacer"></span>
+    <button id="follow" class="on" title="When zoomed in, keep the playing bar in view">Follow</button>
+    <button id="zoom-out" class="icon" title="Zoom out (the mouse wheel; Ctrl and the wheel when the rows scroll)">−</button>
+    <button id="zoom-fit" title="Fit the whole song in the width">Fit</button>
+    <button id="zoom-in" class="icon" title="Zoom in (the mouse wheel; Ctrl and the wheel when the rows scroll)">+</button>
+  </div>
+  <div id="tl-wrap">
+    <div id="timeline"></div>
+    <div id="heads-strip" hidden><button id="heads-open" class="icon" title="Open the list of instruments" aria-label="Open the list of instruments" aria-expanded="false">▸</button><span aria-hidden="true">Instruments</span></div>
+    <div id="heads-splitter" role="separator" aria-orientation="vertical" aria-label="Width of the list of instruments" tabindex="0" title="Drag to resize the list of instruments. Double click for the usual width."></div>
+  </div>
+</section>
+
+<div id="splitter" role="separator" aria-orientation="horizontal" aria-label="Height of the bottom panel" tabindex="0" title="Drag to resize the panel below. Double click for the usual height."></div>
+
+<section id="detail">
+  <div class="tabs">
+    <button data-tab="mixer" class="on">Mixer</button>
+    <button data-tab="meters">Meters</button>
+    <button data-tab="device" title="The chosen channel's instrument">Instrument</button>
+    <button data-tab="effects" title="The effects on the chosen channel">Effects</button>
+    <button data-tab="notes">Notes</button>
+    <span id="detail-title" class="dim"></span>
+    <span class="spacer"></span>
+    <button id="presets-open" aria-haspopup="menu" hidden title="Save this sound, kit or row of effects, to use in any track, or put a saved one here">Presets</button>
+    <button id="breed-open" aria-pressed="false" hidden title="Breed the chosen channel's sound: six relations of it, as loud as it is, to choose from and breed again">Breed</button>
+    <button id="keys-open" class="opens-keys" aria-pressed="false" title="A keyboard to play the chosen channel's sound with the mouse">Keyboard</button>
+    <button id="fold" class="icon" title="Fold this panel away, or bring it back">▾</button>
+  </div>
+  <div id="device" class="pane"></div>
+  <div id="notes" class="pane"></div>
+  <div id="mixer" class="pane on"></div>
+  <div id="effects" class="pane"></div>
+  <div id="meters" class="pane">
+    <div class="m-col m-wide">
+      <div class="m-label"><select id="m-source" title="What all of these are measured from: the whole mix, or one group, channel or return track as it leaves its strip" aria-label="What the meters are of"></select> Spectrum <span class="dim" id="m-spec-note">(the line holds each band's peak)</span></div><canvas id="m-spectrum"></canvas>
+      <div class="m-label">Spectrogram</div><canvas id="m-gram"></canvas>
+    </div>
+    <div class="m-col">
+      <div class="m-label">Loudness <button id="m-reset" class="small" title="Start the integrated loudness, the peak and the clips again">Reset</button></div>
+      <div class="m-loud"><div><span id="m-mom">–</span><small>momentary LUFS</small></div><div><span id="m-short">–</span><small>short-term</small></div><div><span id="m-int">–</span><small>integrated</small></div><div><span id="m-peak">–</span><small>peak dBFS</small></div><div><span id="m-clips">0</span><small>clips</small></div></div>
+      <canvas id="m-loudhist"></canvas>
+      <div class="m-label">Taken off <span class="dim" id="m-red-note">(the desk)</span></div><canvas id="m-red"></canvas>
+    </div>
+    <div class="m-col">
+      <div class="m-label">Stereo <span class="dim">(vectorscope)</span></div><canvas id="m-scope"></canvas>
+      <div class="m-label">Correlation <span id="m-corr" class="dim"></span></div><canvas id="m-corrbar"></canvas>
+    </div>
+  </div>
+</section>
+
+<div id="side-splitter" role="separator" aria-orientation="vertical" aria-label="Width of the notes panel" tabindex="0" title="Drag to resize the panel at the right. Double click for the usual width."></div>
+<aside id="side" aria-label="Notes in Markdown">
+  <div class="np-top"><div class="np-tabs"></div><span class="spacer"></span><button id="side-fold" class="icon"></button></div>
+  <div class="np-in"></div>
+  <span class="np-edge" aria-hidden="true">Notepad</span>
+</aside>
+
+<div id="job" hidden><div class="job-head"><span id="job-title"></span><button id="job-close" class="icon">×</button></div><div id="job-bar" hidden><i></i></div><pre id="job-log"></pre><div id="job-do" hidden><button></button></div></div>
+<div id="dialog" hidden><div class="dialog-box"><div id="dialog-text"></div><input id="dialog-input" hidden><div class="dialog-buttons"><button id="dialog-cancel">Cancel</button><button id="dialog-ok" class="primary">OK</button></div></div></div>
+<div id="finder" hidden><div class="find-box"><input id="find-text" placeholder="Search by name, title or description" autocomplete="off" spellcheck="false"><div id="find-count" class="dim"></div><div id="find-list"></div></div></div>
+<div id="inst" hidden></div>
+<div id="changes-box" hidden></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

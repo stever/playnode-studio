@@ -1,0 +1,67 @@
+// Starts the app that is in dist/ (npm run dist), makes a track in it and has it worked out as audio, with no sound card needed.
+// It fails if the window does not open, the page is not this version, or the track is silent. Nothing of the person's is touched.
+import { spawn } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { version } from "./release.js";
+
+const dist = fileURLToPath(new URL("../dist/", import.meta.url)), PORT = 9471;
+const places = {
+    linux: ["linux-unpacked/playnode-studio"], win32: ["win-unpacked/Playnode Studio.exe"],
+    darwin: (process.arch === "arm64" ? ["mac-arm64"] : ["mac"]).map((d) => `${d}/Playnode Studio.app/Contents/MacOS/Playnode Studio`),
+}[process.platform] || [];
+const app = places.map((p) => join(dist, p)).find(existsSync);
+if (!app) { console.error(`No app for this system in dist/ (${existsSync(dist) ? readdirSync(dist).join(", ") : "no such folder"}). Run npm run dist first.`); process.exit(1); }
+
+const dir = mkdtempSync(join(tmpdir(), "studio-check-")), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const run = spawn(app, [`--remote-debugging-port=${PORT}`, `--user-data-dir=${join(dir, "profile")}`, "--mute-audio", ...(process.platform === "linux" ? ["--no-sandbox"] : [])],
+    { env: { ...process.env, STUDIO_DIR: join(dir, "tracks") }, stdio: ["ignore", "pipe", "pipe"] });
+let failed = null, said = "";
+for (const s of [run.stdout, run.stderr]) s.on("data", (d) => { said = (said + d).slice(-3000); });
+run.on("error", (e) => { failed = e; });
+const gone = new Promise((r) => run.on("exit", r));
+
+// In the page: a new track, as a person makes one, and then its audio.
+const inPage = async () => {
+    const until = async (what, find) => { for (let i = 0; i < 300; i++) { const x = await find(); if (x) return x; await new Promise((r) => setTimeout(r, 100)); } throw new Error(`Never came: ${what}`); };
+    const card = await until("the list of instruments", () => document.querySelector('.ic-card[data-id="haar"]'));
+    card.click();
+    const name = document.querySelector(".i-name");
+    name.value = "check"; name.dispatchEvent(new Event("input", { bubbles: true }));
+    document.querySelector(".i-ok").click();
+    await until("the new track", () => window.studio.state.piece && window.studio.state.track === "check");
+    await until("the drums' row", () => document.querySelector(".tl-row"));
+    const { renderTrack } = await import("/js/export.js"), made = await renderTrack(window.studio.engine), about = await (await fetch("/api/about")).json();
+    let peak = 0;
+    for (const c of made.channels) for (const x of c) peak = Math.max(peak, Math.abs(x));
+    return { version: about.version, seconds: made.channels[0].length / made.rate, peak };
+};
+
+try {
+    let page;
+    for (let i = 0; i < 300 && !page && !failed && run.exitCode === null; i++) {
+        await wait(200);
+        try { page = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find((t) => t.type === "page" && t.url.startsWith("http")); } catch { /* not up yet */ }
+    }
+    if (!page) throw failed || new Error("The window did not open");
+    const ws = new WebSocket(page.webSocketDebuggerUrl);
+    const answer = await new Promise((ok, no) => {
+        setTimeout(() => no(new Error("No answer from the page in two minutes")), 120000).unref();
+        ws.onerror = () => no(new Error("The page could not be reached"));
+        ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression: `(${inPage})()`, awaitPromise: true, returnByValue: true, userGesture: true } }));
+        ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id === 1) ok(d); };
+    });
+    ws.close();
+    const bad = answer.error || answer.result.exceptionDetails;
+    if (bad) throw new Error(bad.exception?.description || bad.message || "The page failed");
+    const { value } = answer.result.result;
+    if (value.version !== version()) throw new Error(`The app says it is ${value.version}, and package.json ${version()}`);
+    if (!(value.peak > 0.01)) throw new Error("The track is silent");
+    console.log(`Playnode Studio ${value.version} on ${process.platform}: a track of ${value.seconds.toFixed(1)} s, peak ${value.peak.toFixed(2)}`);
+} catch (e) { console.error(`${e.message}\n${said}`); process.exitCode = 1; }
+run.kill();
+await Promise.race([gone, wait(5000)]);
+try { rmSync(dir, { recursive: true, maxRetries: 5, retryDelay: 300 }); } catch { /* Windows may still hold a file of it */ }
+process.exit();

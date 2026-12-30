@@ -1,0 +1,99 @@
+name: Release
+
+# By hand only: Actions, Release, Run workflow. It builds the version in package.json for Linux, macOS and Windows, starts
+# each app to see that it plays, and makes a draft release with the files on it. A draft is seen by nobody else until it is published.
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Make the draft release (off, it only builds and checks)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tools/release.js check
+      - name: Not a version that is already out
+        if: inputs.draft
+        run: |
+          test "$GITHUB_REF" = refs/heads/main || { echo "::error::A release is made from main"; exit 1; }
+          tag="v$(node tools/release.js version)"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "::error::$tag is already released: give package.json a new version first"; exit 1
+          fi
+
+  build:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist
+      - name: Start the app, and make a track with it
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a node tools/check-app.js; else node tools/check-app.js; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: playnode-studio-${{ runner.os }}
+          path: |
+            dist/*.AppImage
+            dist/*.tar.gz
+            dist/*.dmg
+            dist/*.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    needs: build
+    if: inputs.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Make the draft, or put these files on the one there is
+        run: |
+          version=$(node tools/release.js version); tag="v$version"
+          (cd files && sha256sum -- * > SHA256SUMS.txt)
+          node tools/release.js notes > notes.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --draft --target "$GITHUB_SHA"
+          else
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Playnode Studio $version" --notes-file notes.md
+          fi
+          gh release upload "$tag" files/* --clobber

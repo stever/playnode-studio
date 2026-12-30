@@ -1,0 +1,1775 @@
+{
+ "title": "The Dunt",
+ "short": "Dunt",
+ "kind": "drums",
+ "panel": "dunt",
+ "about": "Twelve analogue drum sounds, worked out as circuits and not recorded. The Skelp kit changes all but one of them for a second set of circuits, with a ride and a crash. A closed hat cuts an open one. Dunt is Scots for a heavy thump.",
+ "beat": [
+  "kick",
+  "snare",
+  "hat"
+ ],
+ "voices": [
+  {
+   "name": "kick",
+   "title": "Bass drum",
+   "code": "BD",
+   "colour": "red",
+   "on": true,
+   "row": "kick",
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune",
+      "punch",
+      "sweep"
+     ],
+     "Length": [
+      "decay",
+      "ring",
+      "hold"
+     ],
+     "Tone": [
+      "tone",
+      "click"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "tone",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How much click the stroke has"
+    },
+    {
+     "name": "decay",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long the drum rings: up for the long boom"
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Bass drum",
+      "code": "BD",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "tune",
+        "tune"
+       ],
+       [
+        "tone",
+        "attack"
+       ],
+       [
+        "decay",
+        "decay"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 4.2335,
+     "hint": "Its pitch",
+     "mod": true
+    },
+    {
+     "name": "punch",
+     "lo": 0,
+     "hi": 10,
+     "value": 4.4407,
+     "hint": "How far above its note each hit starts",
+     "mod": true
+    },
+    {
+     "name": "sweep",
+     "lo": 0,
+     "hi": 10,
+     "value": 5.5217,
+     "hint": "How long it takes to fall to its note",
+     "mod": true
+    },
+    {
+     "name": "hold",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "How long it stays at full before it dies away: up to a quarter of a second",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "click",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "The stroke at the front",
+     "mod": true
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "snare",
+   "title": "Snare drum",
+   "code": "SD",
+   "colour": "red",
+   "on": true,
+   "row": "snare",
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune"
+     ],
+     "Length": [
+      "ring",
+      "hiss"
+     ],
+     "Tone": [
+      "tone",
+      "snappy",
+      "body",
+      "air",
+      "fizz"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "tone",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "The balance of the drum's two tones"
+    },
+    {
+     "name": "snappy",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How much of the noise of the snares"
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Snare drum",
+      "code": "SD",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "tune",
+        "tune"
+       ],
+       [
+        "tone",
+        "tone"
+       ],
+       [
+        "snappy",
+        "snappy"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 3.1609,
+     "hint": "Its pitch",
+     "mod": true
+    },
+    {
+     "name": "body",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "The drum's two tones, against the noise",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "air",
+     "lo": 0,
+     "hi": 10,
+     "value": 5.268,
+     "hint": "Where the noise sits: low and thick, or high and thin",
+     "mod": true
+    },
+    {
+     "name": "fizz",
+     "lo": 0,
+     "hi": 10,
+     "value": 6.9805,
+     "hint": "How far up the noise goes",
+     "mod": true
+    },
+    {
+     "name": "hiss",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long the noise lasts",
+     "mod": true
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "lowtom",
+   "title": "Low tom",
+   "code": "LC/LT",
+   "colour": "orange",
+   "on": false,
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tuning",
+      "punch"
+     ],
+     "Length": [
+      "ring"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine",
+      "conga"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ],
+     "conga": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tuning": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "tuning",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch"
+    },
+    {
+     "name": "conga",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "The switch: low tom or low conga",
+     "switch": [
+      "Low tom",
+      "Low conga"
+     ]
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Low tom",
+      "code": "LT",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "tuning",
+        "tune"
+       ],
+       [
+        "ring",
+        "decay"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "punch",
+     "lo": 0,
+     "hi": 10,
+     "value": 3.4949,
+     "hint": "How far above its note each hit starts",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "midtom",
+   "title": "Mid tom",
+   "code": "MC/MT",
+   "colour": "orange",
+   "on": false,
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tuning",
+      "punch"
+     ],
+     "Length": [
+      "ring"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine",
+      "conga"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ],
+     "conga": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tuning": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "tuning",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch"
+    },
+    {
+     "name": "conga",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "The switch: mid tom or mid conga",
+     "switch": [
+      "Mid tom",
+      "Mid conga"
+     ]
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Mid tom",
+      "code": "MT",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "tuning",
+        "tune"
+       ],
+       [
+        "ring",
+        "decay"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "punch",
+     "lo": 0,
+     "hi": 10,
+     "value": 3.4949,
+     "hint": "How far above its note each hit starts",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "hightom",
+   "title": "Hi tom",
+   "code": "HC/HT",
+   "colour": "orange",
+   "on": false,
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tuning",
+      "punch"
+     ],
+     "Length": [
+      "ring"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine",
+      "conga"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ],
+     "conga": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tuning": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "tuning",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch"
+    },
+    {
+     "name": "conga",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "The switch: hi tom or hi conga",
+     "switch": [
+      "Hi tom",
+      "Hi conga"
+     ]
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Hi tom",
+      "code": "HT",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "tuning",
+        "tune"
+       ],
+       [
+        "ring",
+        "decay"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "punch",
+     "lo": 0,
+     "hi": 10,
+     "value": 3.4949,
+     "hint": "How far above its note each hit starts",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "rim",
+   "title": "Rim shot",
+   "code": "CL/RS",
+   "colour": "yellow",
+   "on": false,
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune"
+     ],
+     "Length": [
+      "ring"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine",
+      "claves"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ],
+     "claves": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "claves",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "The switch: rim shot or claves",
+     "switch": [
+      "Rim shot",
+      "Claves"
+     ]
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Rim shot",
+      "code": "RS",
+      "front": [
+       [
+        "level",
+        "level"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "clap",
+   "title": "Hand clap",
+   "code": "MA/CP",
+   "colour": "yellow",
+   "on": false,
+   "row": "clap",
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune"
+     ],
+     "Length": [
+      "tail"
+     ],
+     "Tone": [
+      "spread"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine",
+      "maracas"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ],
+     "maracas": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ],
+    "takes": 3
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "maracas",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "The switch: hand clap or maracas",
+     "switch": [
+      "Hand clap",
+      "Maracas"
+     ]
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Hand clap",
+      "code": "CP",
+      "front": [
+       [
+        "level",
+        "level"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch",
+     "mod": true
+    },
+    {
+     "name": "spread",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How far apart the bursts are",
+     "mod": true
+    },
+    {
+     "name": "tail",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long the last burst rings on",
+     "mod": true
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "cowbell",
+   "title": "Cowbell",
+   "code": "CB",
+   "colour": "yellow",
+   "on": false,
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune"
+     ],
+     "Length": [
+      "ring"
+     ],
+     "Tone": [
+      "grain"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it: the Skelp has a ride here",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Ride",
+      "code": "RD",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "tune",
+        "tune"
+       ],
+       [
+        "ring",
+        "decay"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "grain",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How coarse the Skelp's metal is: 6 bits in the middle",
+     "mod": true,
+     "engine": 1
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "cymbal",
+   "title": "Cymbal",
+   "code": "CY",
+   "colour": "white",
+   "on": false,
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune"
+     ],
+     "Length": [
+      "decay"
+     ],
+     "Tone": [
+      "tone",
+      "metal",
+      "grain"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "tone",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "The balance of its low band and its high one"
+    },
+    {
+     "name": "decay",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings"
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Crash",
+      "code": "CR",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "tune",
+        "tune"
+       ],
+       [
+        "tone",
+        "tone"
+       ],
+       [
+        "decay",
+        "decay"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch",
+     "mod": true
+    },
+    {
+     "name": "metal",
+     "lo": 0,
+     "hi": 10,
+     "value": 10,
+     "hint": "Metal at 10, plain noise at 0",
+     "mod": true
+    },
+    {
+     "name": "grain",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How coarse the Skelp's metal is: 6 bits in the middle",
+     "mod": true,
+     "engine": 1
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "open",
+   "title": "Open hihat",
+   "code": "OH",
+   "colour": "white",
+   "on": false,
+   "row": "open",
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune"
+     ],
+     "Length": [
+      "decay",
+      "ring"
+     ],
+     "Tone": [
+      "thin",
+      "metal",
+      "grain"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "decay",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it stays open, unless a closed hat cuts it"
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Open hihat",
+      "code": "OH",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "decay",
+        "decay"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch",
+     "mod": true
+    },
+    {
+     "name": "thin",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How much is cut from below",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "metal",
+     "lo": 0,
+     "hi": 10,
+     "value": 10,
+     "hint": "Metal at 10, plain noise at 0",
+     "mod": true
+    },
+    {
+     "name": "grain",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How coarse the Skelp's metal is: 6 bits in the middle",
+     "mod": true,
+     "engine": 1
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "hat",
+   "title": "Closed hihat",
+   "code": "CH",
+   "colour": "white",
+   "on": true,
+   "row": "hat",
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune"
+     ],
+     "Length": [
+      "ring"
+     ],
+     "Tone": [
+      "thin",
+      "metal",
+      "grain"
+     ],
+     "Dirt": [
+      "dirt"
+     ],
+     "Machine": [
+      "engine"
+     ]
+    },
+    "locked": [
+     "Machine"
+    ],
+    "list": {},
+    "steps": {
+     "engine": [
+      0,
+      1
+     ]
+    },
+    "still": {
+     "dirt": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "engine",
+     "lo": 0,
+     "hi": 1,
+     "value": 0,
+     "hint": "Which circuit makes it",
+     "mod": true,
+     "switch": [
+      "Dunt",
+      "Skelp"
+     ],
+     "second": {
+      "title": "Closed hihat",
+      "code": "CH",
+      "front": [
+       [
+        "level",
+        "level"
+       ],
+       [
+        "ring",
+        "decay"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "Its pitch",
+     "mod": true
+    },
+    {
+     "name": "thin",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How much is cut from below",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long it rings: shorter or longer",
+     "mod": true
+    },
+    {
+     "name": "metal",
+     "lo": 0,
+     "hi": 10,
+     "value": 10,
+     "hint": "Metal at 10, plain noise at 0",
+     "mod": true
+    },
+    {
+     "name": "grain",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How coarse the Skelp's metal is: 6 bits in the middle",
+     "mod": true,
+     "engine": 1
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  },
+  {
+   "name": "pulse",
+   "title": "Pulse",
+   "code": "TR",
+   "colour": "blue",
+   "on": false,
+   "late": true,
+   "breed": {
+    "groups": {
+     "Pitch": [
+      "tune"
+     ],
+     "Length": [
+      "ring",
+      "length"
+     ],
+     "Tone": [
+      "tone",
+      "blip"
+     ],
+     "Dirt": [
+      "dirt"
+     ]
+    },
+    "locked": [],
+    "list": {},
+    "steps": {},
+    "still": {
+     "dirt": 0,
+     "blip": 0
+    },
+    "reach": {
+     "tune": 0.5,
+     "dirt": 0.7
+    },
+    "level": [
+     "match",
+     "db",
+     2.408
+    ]
+   },
+   "dials": [
+    {
+     "name": "level",
+     "lo": 0,
+     "hi": 10,
+     "value": 8,
+     "hint": "How loud it is"
+    },
+    {
+     "name": "tone",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How bright the click is"
+    },
+    {
+     "name": "length",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long the pulse is: 20 thousandths of a second in the middle"
+    },
+    {
+     "name": "tune",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "The blip's pitch",
+     "mod": true
+    },
+    {
+     "name": "blip",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "From the bare click at 0 to a pitched blip at 10",
+     "mod": true
+    },
+    {
+     "name": "ring",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "How long the blip rings on",
+     "mod": true
+    },
+    {
+     "name": "dirt",
+     "lo": 0,
+     "hi": 10,
+     "value": 0,
+     "hint": "Overload: none at 0",
+     "mod": true
+    },
+    {
+     "name": "match",
+     "lo": 0,
+     "hi": 10,
+     "value": 5,
+     "hint": "A kit's own loudness (5 as it is, 12 dB either way)",
+     "mod": "hidden"
+    }
+   ]
+  }
+ ],
+ "kits": [
+  {
+   "id": "skelp",
+   "name": "THE SKELP",
+   "family": "Kits",
+   "about": "The other circuits: harder, with a ride and a crash. Skelp is Scots for a slap",
+   "set": {
+    "kick": {
+     "engine": 1,
+     "match": 4.28
+    },
+    "snare": {
+     "engine": 1,
+     "match": 4.84
+    },
+    "lowtom": {
+     "engine": 1,
+     "match": 5.78
+    },
+    "midtom": {
+     "engine": 1,
+     "match": 5.88
+    },
+    "hightom": {
+     "engine": 1,
+     "match": 5.94
+    },
+    "rim": {
+     "engine": 1,
+     "match": 2.44
+    },
+    "clap": {
+     "engine": 1,
+     "match": 5.33
+    },
+    "cymbal": {
+     "engine": 1,
+     "match": 4.48
+    },
+    "open": {
+     "engine": 1,
+     "match": 5.31
+    },
+    "hat": {
+     "engine": 1,
+     "match": 6.51
+    },
+    "cowbell": {
+     "engine": 1,
+     "match": 5.89
+    }
+   },
+   "look": "skelp"
+  }
+ ]
+}
