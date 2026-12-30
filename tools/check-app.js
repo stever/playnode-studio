@@ -47,12 +47,20 @@ try {
     }
     if (!page) throw failed || new Error("The window did not open");
     const ws = new WebSocket(page.webSocketDebuggerUrl);
-    const answer = await new Promise((ok, no) => {
+    await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error("The page could not be reached")); });
+    let count = 0;
+    const asked = new Map();
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (asked.has(d.id)) asked.get(d.id)(d); };
+    const evaluate = (expression) => new Promise((ok, no) => {
+        asked.set(++count, ok);
         setTimeout(() => no(new Error("No answer from the page in two minutes")), 120000).unref();
-        ws.onerror = () => no(new Error("The page could not be reached"));
-        ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression: `(${inPage})()`, awaitPromise: true, returnByValue: true, userGesture: true } }));
-        ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id === 1) ok(d); };
+        ws.send(JSON.stringify({ id: count, method: "Runtime.evaluate", params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } }));
     });
+    // The window is there before its page is: until then there is nothing in it to ask.
+    let ready = false;
+    for (let i = 0; i < 300 && !ready; i++) { ready = (await evaluate("document.readyState === 'complete' && !!window.studio")).result?.result?.value === true; if (!ready) await wait(200); }
+    if (!ready) throw new Error("The page did not load");
+    const answer = await evaluate(`(${inPage})()`);
     ws.close();
     const bad = answer.error || answer.result.exceptionDetails;
     if (bad) throw new Error(bad.exception?.description || bad.message || "The page failed");
