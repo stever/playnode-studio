@@ -50,6 +50,15 @@ button.primary.danger { background: #ef5350; border-color: #ef5350; color: #1b1b
 #bpm, #pos, .time { white-space: nowrap; }
 .time { min-width: 104px; }
 #pos { width: 130px; overflow: hidden; text-overflow: ellipsis; }
+/* In a narrow window things give way in this order, so that none lies over another: the spectrum, the level meter, the section and bar, the length. The Mac's three buttons take 74 px of it. */
+#top .track { min-width: 126px; }
+@media (max-width: 1086px) { .master-meters { flex: none; min-width: 0; } #spectrum { display: none; } }
+@media (max-width: 1160px) { .mac-window .master-meters { flex: none; min-width: 0; } .mac-window #spectrum { display: none; } }
+@media (max-width: 956px) { .master-meters { display: none; } }
+@media (max-width: 1030px) { .mac-window .master-meters { display: none; } }
+@media (max-width: 876px) { #pos { display: none; } }
+@media (max-width: 950px) { .mac-window #pos { display: none; } }
+@media (max-width: 815px) { .mac-window .time .dim { display: none; } .mac-window .time { min-width: 0; } }
 #play svg { fill: currentColor; vertical-align: -1px; }
 #play .hold, #play.playing .go { display: none; }
 #play.playing .hold { display: inline; }
